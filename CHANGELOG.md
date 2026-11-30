@@ -14,7 +14,7 @@ Not changed: the network (`kestrel_net_5_2.bin` has the same bytes as `kestrel_n
 
 In the match 17 games were lost on time (0.13 %: 12 by 5.2, 5 by 5.1), none by a crash; the strength figures are those of the build of the 8-copy source, which plays exactly like the packaged x86-64-v3 exe with one thread (checked in 24 positions to depth 14 and with `go nodes 30000`).
 
-**Tests:** 21 of 21 test scripts of the repository pass on the packaged x86-64-v3 exe, among them `tests/breakers.py` with 1, 8 and 64 threads and with 16 threads and tablebases and `tests/stress_stop.py` with 16, 64 and 128 threads. Raw results: `logs/`; the match numbers are in `logs/matches_5_2.txt`.
+**Tests:** 21 of 21 test scripts of the repository pass on the packaged x86-64-v3 exe, among them `tests/breakers.py` with 1, 8 and 64 threads and with 16 threads and tablebases and `tests/stress_stop.py` with 16, 64 and 128 threads. The first run of the workflow on the published 5.2 files passed all 15 jobs at the first attempt, among them the test suite on Linux and the AddressSanitizer + UBSan job (the sanitizer builds could not be made on the laptop), both with `tests/robust_test.py`; the depth-12 bench is 452,430 nodes on every platform that runs it. Raw results: `logs/`; the match numbers are in `logs/matches_5_2.txt`.
 
 ## 5.1 (2026-11-27)
 
