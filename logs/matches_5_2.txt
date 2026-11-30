@@ -1,0 +1,89 @@
+Kestrel 5.2: the numbers behind the release (copied from the working files of the laptop; the PGN files are not part of the repository).
+Elo = Elo of the first engine with its 95 % interval; 'A' / 'B' are the names used by fastchess in the matches (A = the new engine unless stated).
+
+=== REAL-CLOCK MATCHES against the packaged 5.1 (fastchess, 1 thread, Hash 64, colours swapped, same opening for both games of a pair, no adjudication, quiet laptop)
+The 13,000-game match g52c is the one of the release: A = the build of the 8-copy source of 5.2 (all constants baked in), B = the packaged Windows x86-64-v3 exe of 5.1.
+11-29 02:24  g52a_3p0.03: A=tm52a/kestrel.exe [] vs B=upload/Kestrel-5.1-windows-x86-64-v3.exe [], 3+0.03, 2000 rounds x2 (101 min): Elo of A 3.30 +/- 4.58, games 4000, W 941 L 903 D 2156 | terminations {'normal': 3999, 'time forfeit': 1}
+11-29 04:23  g52a_5p0.1: A=tm52a/kestrel.exe [] vs B=upload/Kestrel-5.1-windows-x86-64-v3.exe [], 5+0.1, 1000 rounds x2 (118 min): Elo of A 2.78 +/- 6.13, games 2000, W 448 L 432 D 1120 | terminations {'normal': 2000}
+11-29 06:06  g52b_3p0.03: A=tm52a/kestrel.exe [] vs B=upload/Kestrel-5.1-windows-x86-64-v3.exe [], 3+0.03, 2000 rounds x2 (102 min): Elo of A -2.17 +/- 4.71, games 4000, W 963 L 988 D 2049 | terminations {'normal': 3995, 'time forfeit': 5}
+11-30 03:38  g52c_3p0.03: A=comb52/kestrel.exe [] vs B=upload/Kestrel-5.1-windows-x86-64-v3.exe [], 3+0.03, 5000 rounds x2 (251 min): Elo of A 7.96 +/- 3.09, games 10000, W 2532 L 2303 D 5165 | terminations {'normal': 9983, 'time forfeit': 17}
+11-30 06:36  g52c_5p0.1: A=comb52/kestrel.exe [] vs B=upload/Kestrel-5.1-windows-x86-64-v3.exe [], 5+0.1, 1500 rounds x2 (178 min): Elo of A 5.33 +/- 5.06, games 3000, W 697 L 651 D 1652 | terminations {'normal': 3000}
+
+=== EQUAL-NODE MATCHES (20,000 nodes per move, 1 thread, no adjudication unless stated)
+11-28 10:09  k52b_f9_vs_f0_20k: A=t2k/kestrel.exe ['T_K52F=9'] vs B=t2k/kestrel.exe ['T_K52F=0'], nodes=20000, 3000 rounds x2 (30 min): Elo of A -2.66 +/- 4.14, games 6000, W 1674 L 1720 D 2606 | terminations {'normal': 6000}
+11-28 10:44  k52c_f8_vs_f0: A=t2k/kestrel.exe ['T_K52F=8'] vs B=t2k/kestrel.exe ['T_K52F=0'], nodes=20000, 3000 rounds x2 (33 min): Elo of A -0.29 +/- 1.75, games 6000, W 1706 L 1711 D 2583 | terminations {'normal': 6000}
+11-28 11:53  k52d_f1_vs_f0: A=t2k/kestrel.exe ['T_K52F=1'] vs B=t2k/kestrel.exe ['T_K52F=0'], nodes=20000, 3000 rounds x2 (68 min): Elo of A -1.62 +/- 4.00, games 6000, W 1664 L 1692 D 2644 | terminations {'normal': 6000}
+11-29 19:30  k2s: A=t3k/kestrel.exe ['T_K52F=80', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0'] vs B=t3k/kestrel.exe [], nodes=20000, 3000 rounds x2 (127 min): Elo of A 0.12 +/- 1.62, games 6000, W 1673 L 1671 D 2656 | terminations {'normal': 6000}
+11-29 22:59  smk52: A=comb52/kestrel.exe [] vs B=upload/Kestrel-5.1-windows-x86-64-v3.exe [], nodes=20000, 500 rounds x2 (13 min): Elo of A 8.34 +/- 11.62, games 1000, W 286 L 262 D 452 | terminations {'normal': 1000}
+
+=== SEARCH CONSTANTS (SPSA, 373 iterations of 512 games at 20,000 nodes, adjudication as in the tuner): the frozen average against the 5.1 defaults, 6,000 games
+Games: 5992, Wins: 1674, Losses: 1659, Draws: 2659, Points: 3003.5 (50.13 %)
+Ptnml(0-2): [71, 581, 1692, 566, 86], WL/DD Ratio: 1.24
+Results of A vs B (20000 nodes, 1t, 16MB, selfplay_openings.epd):
+Elo: 0.93 +/- 4.78, nElo: 1.70 +/- 8.79
+LOS: 64.79 %, DrawRatio: 56.50 %, PairsRatio: 1.00
+Games: 6000, Wins: 1676, Losses: 1660, Draws: 2664, Points: 3008.0 (50.13 %)
+Ptnml(0-2): [71, 581, 1695, 567, 86], WL/DD Ratio: 1.24
+Total Time: 00:24:37 (hours:minutes:seconds)
+
+=== TEST POSITIONS (Syzygy wins, random squares, no pawns, both colours; A = the engine with the new endgame code (flags), B = 5.1 behaviour; converted = checkmate)
+11-28 09:29  kxk: A=t2k ['T_K52F=8'] vs B=t2k ['T_K52F=0'], suite suite_kxk (360 positions x2 colours x 2 node counts)
+11-29 16:17  k2b: A=t3k ['T_K52F=32'] vs B=t3k [], suite suite_kxk (360 positions x2 colours x 2 node counts)
+11-29 16:17  k2a: A=t3k ['T_K52F=16'] vs B=t3k [], suite suite_kxk (360 positions x2 colours x 2 node counts)
+11-29 16:25  k2b: A=t3k ['T_K52F=32'] vs B=t3k [], suite suite_kxk (360 positions x2 colours x 2 node counts)
+11-29 16:25  k2a: A=t3k ['T_K52F=16'] vs B=t3k [], suite suite_kxk (360 positions x2 colours x 2 node counts)
+11-29 17:31  k2c: A=t3k ['T_K52F=80', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0'] vs B=t3k [], suite suite_kxk (360 positions x2 colours x 2 node counts)
+11-29 22:33  q0: A=t3k ['T_K52F=80', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0'] vs B=t3k [], suite suite_kqm (200 positions x2 colours x 2 node counts)
+11-29 22:38  qa: A=t3q ['T_K52F=208', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0', 'T_KxS=0'] vs B=t3q [], suite suite_kqm (200 positions x2 colours x 2 node counts)
+11-29 22:38  qb: A=t3q ['T_K52F=208', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0', 'T_KxS=15'] vs B=t3q [], suite suite_kqm (200 positions x2 colours x 2 node counts)
+11-29 22:38  qc: A=t3q ['T_K52F=208', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0', 'T_KxS=40'] vs B=t3q [], suite suite_kqm (200 positions x2 colours x 2 node counts)
+11-29 22:44  qr1: A=t3r ['T_K52F=464', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0', 'T_KxS=15'] vs B=t3r [], suite suite_kqr (100 positions x2 colours x 2 node counts)
+11-29 22:44  qr0: A=t3r ['T_K52F=208', 'T_KxK=36', 'T_KxE=48', 'T_KxC=160', 'T_KxM=48', 'T_KxN=0', 'T_KxS=15'] vs B=t3r [], suite suite_kqr (100 positions x2 colours x 2 node counts)
+
+--- k2c: winning side A (the engine with the flags) / B (5.1 behaviour), per ending, 20,000 + 25,000 nodes per move
+A KRvK       games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 22 max 32
+B KRvK       games   80  won   52 ( 65.0 %)  lost 0  draws {'fifty moves rule': 24, '3-fold repetition': 4}  win plies mean 32 max 88
+A KQvK       games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 14 max 24
+B KQvK       games   80  won   78 ( 97.5 %)  lost 0  draws {'fifty moves rule': 2}  win plies mean 19 max 96
+A KRRvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 8 max 18
+B KRRvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 8 max 30
+A KBBvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 27 max 62
+B KBBvK      games   80  won    9 ( 11.2 %)  lost 0  draws {'3-fold repetition': 21, 'fifty moves rule': 50}  win plies mean 27 max 49
+A KBNvK      games   80  won   79 ( 98.8 %)  lost 0  draws {'3-fold repetition': 1}  win plies mean 42 max 100
+B KBNvK      games   80  won    2 (  2.5 %)  lost 0  draws {'fifty moves rule': 71, '3-fold repetition': 7}  win plies mean 48 max 59
+A KRBvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 17 max 39
+B KRBvK      games   80  won   60 ( 75.0 %)  lost 0  draws {'fifty moves rule': 16, '3-fold repetition': 4}  win plies mean 27 max 99
+A KRNvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 19 max 34
+B KRNvK      games   80  won   66 ( 82.5 %)  lost 0  draws {'fifty moves rule': 8, '3-fold repetition': 6}  win plies mean 27 max 91
+B KQRvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 7 max 22
+A KQRvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 6 max 14
+B KQBvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 11 max 28
+A KQBvK      games   80  won   80 (100.0 %)  lost 0  draws {}  win plies mean 10 max 22
+--- qa: winning side A (the engine with the flags) / B (5.1 behaviour), per ending, 20,000 + 25,000 nodes per move
+A KQvKB      games  200  won  200 (100.0 %)  lost 0  draws {}  win plies mean 18 max 36
+B KQvKB      games  200  won  175 ( 87.5 %)  lost 0  draws {'fifty moves rule': 22, '3-fold repetition': 3}  win plies mean 36 max 157
+A KQvKN      games  200  won  200 (100.0 %)  lost 0  draws {}  win plies mean 21 max 55
+B KQvKN      games  200  won  154 ( 77.0 %)  lost 0  draws {'fifty moves rule': 41, 'insufficient mating material': 1, '3-fold repetition': 4}  win plies mean 33 max 108
+--- qr1: winning side A (the engine with the flags) / B (5.1 behaviour), per ending, 20,000 + 25,000 nodes per move
+A KQvKR      games  200  won  195 ( 97.5 %)  lost 0  draws {'3-fold repetition': 5}  win plies mean 36 max 124
+B KQvKR      games  200  won  123 ( 61.5 %)  lost 0  draws {'fifty moves rule': 74, '3-fold repetition': 2, 'stalemate': 1}  win plies mean 50 max 122
+
+=== WEIGHT SWEEP of the endgame terms on 200 bishop endings (100 two bishops, 100 bishop and knight; A strong side, 400 games per line)
+11-29 16:37  sw0  weights K12 E24 C40 M18  -> A as WINNING side: 400 games, converted 334 (83.5 %)  | A KBBvK games 200 168 ( 84.0 %) lost 0 ; A KBNvK games 200 166 ( 83.0 %) lost 0 
+11-29 16:37  sw1  weights K12 E24 C80 M18  -> A as WINNING side: 400 games, converted 349 (87.2 %)  | A KBBvK games 200 168 ( 84.0 %) lost 0 ; A KBNvK games 200 181 ( 90.5 %) lost 0 
+11-29 16:37  sw2  weights K12 E24 C120 M18  -> A as WINNING side: 400 games, converted 363 (90.8 %)  | A KBBvK games 200 168 ( 84.0 %) lost 0 ; A KBNvK games 200 195 ( 97.5 %) lost 0 
+11-29 16:47  sw3  weights K12 E24 C40 M6  -> A as WINNING side: 400 games, converted 307 (76.8 %)  | A KBBvK games 200 122 ( 61.0 %) lost 0 ; A KBNvK games 200 185 ( 92.5 %) lost 0 
+11-29 16:47  sw4  weights K12 E24 C40 M36  -> A as WINNING side: 400 games, converted 335 (83.8 %)  | A KBBvK games 200 181 ( 90.5 %) lost 0 ; A KBNvK games 200 154 ( 77.0 %) lost 0 
+11-29 16:47  sw5  weights K24 E24 C40 M18  -> A as WINNING side: 400 games, converted 360 (90.0 %)  | A KBBvK games 200 184 ( 92.0 %) lost 0 ; A KBNvK games 200 176 ( 88.0 %) lost 0 
+11-29 16:58  sw6  weights K12 E48 C40 M18  -> A as WINNING side: 400 games, converted 338 (84.5 %)  | A KBBvK games 200 172 ( 86.0 %) lost 0 ; A KBNvK games 200 166 ( 83.0 %) lost 0 
+11-29 16:58  sw7  weights K6 E24 C40 M18  -> A as WINNING side: 400 games, converted 308 (77.0 %)  | A KBBvK games 200 146 ( 73.0 %) lost 0 ; A KBNvK games 200 162 ( 81.0 %) lost 0 
+11-29 17:12  r20  weights K24 E48 C120 M36 N6 flag 16  -> A as WINNING side: 400 games, converted 364 (91.0 %)  | A KBBvK games 200 182 ( 91.0 %) lost 0 ; A KBNvK games 200 182 ( 91.0 %) lost 0 
+11-29 17:12  r21  weights K24 E48 C120 M36 N6 flag 80  -> A as WINNING side: 400 games, converted 378 (94.5 %)  | A KBBvK games 200 196 ( 98.0 %) lost 0 ; A KBNvK games 200 182 ( 91.0 %) lost 0 
+11-29 17:12  r22  weights K36 E48 C120 M36 N6 flag 80  -> A as WINNING side: 400 games, converted 388 (97.0 %)  | A KBBvK games 200 197 ( 98.5 %) lost 0 ; A KBNvK games 200 191 ( 95.5 %) lost 0 
+11-29 17:22  r23  weights K36 E48 C160 M48 N0 flag 80  -> A as WINNING side: 400 games, converted 395 (98.8 %)  | A KBBvK games 200 197 ( 98.5 %) lost 0 ; A KBNvK games 200 198 ( 99.0 %) lost 0 
+11-29 17:22  r24  weights K48 E48 C120 M36 N6 flag 80  -> A as WINNING side: 400 games, converted 390 (97.5 %)  | A KBBvK games 200 197 ( 98.5 %) lost 0 ; A KBNvK games 200 193 ( 96.5 %) lost 0 
+11-29 17:23  r25  weights K24 E24 C120 M36 N6 flag 80  -> A as WINNING side: 400 games, converted 374 (93.5 %)  | A KBBvK games 200 192 ( 96.0 %) lost 0 ; A KBNvK games 200 182 ( 91.0 %) lost 0 
+
+=== WON POSITIONS THAT ENDED IN A DRAW in the real-clock match g52c (tools/bug_rep_audit.py --all: the engine's own score at least +2.5 on each of its last four moves; '3.0' is the id name of the 8-copy test build = 5.2)
+g52c_3p0.03.pgn            games 10000 | draws  5165 | draw reasons {'Draw by 3-fold repetition': 4364, 'Draw by fifty moves rule': 307, 'Draw by insufficient mating material': 478, 'Draw by stalemate': 16} | thrown-away wins: {'3.0 Draw by stalemate': 1, '5.1 Draw by 3-fold repetit': 12, '3.0 Draw by 3-fold repetit': 12, '5.1 Draw by fifty moves ru': 5, '3.0 Draw by fifty moves ru': 1, '5.1 Draw by insufficient m': 1}
+g52c_5p0.1.pgn             games  3000 | draws  1652 | draw reasons {'Draw by 3-fold repetition': 1428, 'Draw by insufficient mating material': 138, 'Draw by fifty moves rule': 86} | thrown-away wins: {'5.1 Draw by 3-fold repetit': 2, '3.0 Draw by 3-fold repetit': 1, '3.0 Draw by insufficient m': 1, '5.1 Draw by fifty moves ru': 2, '3.0 Draw by fifty moves ru': 1}
