@@ -1,0 +1,135 @@
+Kestrel 5.3: the numbers behind the release (copied from the working files of the laptop; the PGN files are not part of the repository).
+Elo = Elo of the first engine with its 95 % interval (fastchess: pentanomial, game pairs with colours swapped); 'A' / 'B' are the names used by fastchess in the matches (A = the new engine, B = the packaged 5.2 unless stated).
+In these working files the new engine is called d18p6 (the build of the 5.2 source with the 5.3 network and one search copy; its id name is still the stale 'Kestrel 3.0'), the first network that was not released cand53e1234.
+
+=== REAL-CLOCK MATCHES against the packaged 5.2 (fastchess, 1 thread, Hash 64, no adjudication, quiet laptop, the same opening for both games of a pair)
+The two matches g53p6_3p0.03 and g53p6_5p0.1 are those of the release (11,000 games); g53a is the first network (not released).
+12-02 00:40  g53a_3p0.03: A=cand53e1234/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], 3+0.03, 3000 rounds x2 (153 min): Elo of A 0.29 +/- 3.90, games 6000, W 1460 L 1455 D 3085 | terminations {'normal': 6000}
+12-02 17:00  g53p6_3p0.03: A=d18p6/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], 3+0.03, 4000 rounds x2 (204 min): Elo of A 8.21 +/- 3.53, games 8000, W 2018 L 1829 D 4153 | terminations {'normal': 7989, 'time forfeit': 11}
+12-02 20:02  g53p6_5p0.1: A=d18p6/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], 5+0.1, 1500 rounds x2 (181 min): Elo of A 4.05 +/- 5.47, games 3000, W 733 L 698 D 1569 | terminations {'normal': 3000}
+
+POOLED over both time controls (pentanomial, computed from the two PGN files by rel53_facts.py): 11000 games, Elo +7.08 +/- 2.97 (95 % interval +4.11 .. +10.05), W 2751 L 2527 D 5722, time forfeits: A (new) 4, B (5.2) 7
+
+=== EQUAL-NODE MATCHES (1 thread, adjudicated, selfplay openings) against the packaged 5.2 exe
+eq53_p6 = the network of the release; eq53_cand = the first network (average of four fine-tuning runs, depth-10 labels only, not released)
+12-02 01:09  eq53_cand_vs_52_n20000: A=cand53e1234/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], nodes=20000 [adjudicated], 3000 rounds x2 (20 min): Elo of A 9.67 +/- 5.00, games 6000, W 1848 L 1681 D 2471 | terminations {'adjudication': 4696, 'normal': 1304}
+12-02 02:49  eq53_cand_vs_52_n100000: A=cand53e1234/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], nodes=100000 [adjudicated], 3000 rounds x2 (96 min): Elo of A 0.46 +/- 4.12, games 6000, W 1520 L 1512 D 2968 | terminations {'adjudication': 4433, 'normal': 1567}
+12-02 02:55  eq53_cand_vs_52_n5000: A=cand53e1234/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], nodes=5000 [adjudicated], 3000 rounds x2 (6 min): Elo of A 11.24 +/- 5.80, games 6000, W 2106 L 1912 D 1982 | terminations {'adjudication': 4857, 'normal': 1143}
+12-02 08:53  eq53_p6_vs_52_n20000: A=d18p6/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], nodes=20000 [adjudicated], 3000 rounds x2 (44 min): Elo of A 3.76 +/- 5.05, games 6000, W 1801 L 1736 D 2463 | terminations {'adjudication': 4658, 'normal': 1342}
+12-02 08:53  eq53_p6_vs_52_n100000: A=d18p6/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], nodes=100000 [adjudicated], 3000 rounds x2 (0 min):  of 6000 (A vs B) Fatal; B engine startup failure: "process creation failed" Tournament was interrupted. To resume the tournament, run: tools\fastchess.exe -config file=config.json Finished match Total Time: 00:00:09 (hours:minutes:seconds)   | terminations {}
+12-02 13:11  eq53_p6_vs_52_n100000: A=d18p6/kestrel.exe [] vs B=kestrel_release_5_2/Kestrel-5.2-windows-x86-64-v3.exe [], nodes=100000 [adjudicated], 3000 rounds x2 (105 min): Elo of A 4.40 +/- 4.08, games 6000, W 1523 L 1447 D 3030 | terminations {'adjudication': 4426, 'normal': 1574}
+(The first start of eq53_p6_vs_52_n100000, 08:53, stopped after 9 seconds with 'process creation failed' before a game was played; the match was started again from the beginning and the second line is its result.)
+
+=== MATCHED ROSTER TEST (tools/run_kvar_roster53.py, tools/rate_kvar53.py): both 5.3 and 5.2 played 2 games (colours swapped, one balanced opening per opponent, the same for both) against each of the 100 other engines, 5 s + 0.1 s, one thread, Hash 64, no book
+# Kestrel 5.3 candidate and 5.2 against the 100 roster engines from the same varied openings (2026-12-02)
+
+Both versions (the packaged x86-64-v3 exes, 1 thread, Experience and OwnBook off) played 2 games with the colours swapped against each of the 100 engines of the full redo of 2026-11-21, **from the same opening each time** (position drawn at random from the 600 balanced positions of kestrel_arena/data/openings.epd, one position per opponent, the same for both versions; 5 s + 0.1 s per game, timemargin 1000, Hash 64, no book, no adjudication, 4 pair matches at a time, the two pair matches of one opponent next to each other in the queue; games in results/kvar53p1_*.pgn, results/kvar53p2_*.pgn).
+
+Result: 5.2 **181.0 / 400** (45.2 %), rated against the fixed ratings of the redo (Bradley-Terry, mapped onto the CCRL Blitz scale) **3619** (paired-bootstrap 95 % interval 3607 - 3632); 5.3 **184.5 / 400** (46.1 %), **3624** (3608 - 3638). Difference 5.3 - 5.2: **+4** Elo (95 % interval -15 to +23, paired bootstrap over the opponents, 2000 resamples).
+
+| Opponent | fitted CCRL-scale | 5.2 pts of 2 | 5.3 pts of 2 |
+|---|---|---|---|
+| Reckless | 3832 | 1.0 | 0.5 |
+| Triumviratus | 3824 | 1.0 | 1.0 |
+| Stockfish | 3822 | 1.0 | 0.5 |
+| Coda | 3814 | 1.0 | 0.5 |
+| pawnocchio | 3783 | 0.0 | 1.5 |
+| PlentyChess | 3770 | 1.0 | 1.5 |
+| Gaia | 3766 | 0.0 | 1.5 |
+| Integral | 3764 | 0.5 | 0.5 |
+| Cinder | 3761 | 1.5 | 1.5 |
+| Alexandria | 3760 | 1.0 | 1.5 |
+| Obsidian | 3758 | 0.5 | 1.0 |
+| Caissa | 3757 | 1.0 | 0.5 |
+| Hobbes | 3757 | 0.5 | 2.0 |
+| Astra | 3752 | 1.0 | 1.0 |
+| PZChessBot | 3749 | 1.0 | 0.5 |
+| JustBot | 3748 | 0.5 | 1.0 |
+| Berserk | 3741 | 1.0 | 1.0 |
+| ZigQueen | 3738 | 1.5 | 0.0 |
+| Rebel | 3735 | 1.0 | 1.0 |
+| Viridithas | 3732 | 0.5 | 1.5 |
+| Halogen | 3731 | 2.0 | 1.5 |
+| Stormphrax | 3718 | 0.5 | 1.5 |
+| Igel | 3717 | 1.0 | 1.0 |
+| RubiChess | 3717 | 1.5 | 0.0 |
+| Devre | 3716 | 1.0 | 1.5 |
+| Horsie | 3716 | 1.0 | 2.0 |
+| Motor | 3713 | 0.0 | 2.0 |
+| Quanticade | 3712 | 1.0 | 1.0 |
+| Clover | 3709 | 2.0 | 1.0 |
+| Tarnished | 3708 | 2.0 | 0.5 |
+| Renegade | 3705 | 1.0 | 0.5 |
+| Tcheran | 3699 | 1.0 | 2.0 |
+| Minke | 3697 | 1.0 | 2.0 |
+| Uralochka | 3695 | 1.5 | 1.5 |
+| Arasan | 3693 | 2.0 | 2.5 |
+| Starzix | 3693 | 1.5 | 3.0 |
+| Raphael | 3692 | 1.0 | 1.0 |
+| Icarus | 3682 | 1.5 | 1.5 |
+| Revenge | 3676 | 2.0 | 1.0 |
+| ChessSystemTal | 3673 | 1.5 | 1.5 |
+| Clarity | 3672 | 3.0 | 2.0 |
+| Cwtch | 3671 | 1.5 | 1.5 |
+| Koivisto | 3671 | 1.0 | 2.5 |
+| Lizard | 3668 | 1.5 | 1.0 |
+| Seer | 3668 | 1.0 | 2.0 |
+| Zangdar | 3663 | 1.0 | 1.5 |
+| Heimdall | 3658 | 2.0 | 1.5 |
+| Titan | 3658 | 1.5 | 2.5 |
+| Cataphract | 3652 | 1.0 | 2.0 |
+| Velvet | 3651 | 2.0 | 1.5 |
+| StockDory | 3647 | 1.5 | 2.5 |
+| SimpleChess | 3636 | 2.0 | 1.0 |
+| Bread | 3632 | 2.5 | 2.5 |
+| Booot | 3629 | 2.5 | 3.0 |
+| Peacekeeper | 3626 | 2.0 | 2.5 |
+| rofChade | 3619 | 1.5 | 1.5 |
+| Fire | 3612 | 2.0 | 2.0 |
+| Calvin | 3611 | 2.5 | 2.0 |
+| Thrawn | 3611 | 1.0 | 2.0 |
+| Elixir | 3606 | 2.5 | 3.0 |
+| Texel | 3604 | 3.0 | 2.5 |
+| Eleanor | 3599 | 2.5 | 2.5 |
+| BlackMarlin | 3598 | 1.5 | 1.0 |
+| Prune | 3598 | 1.5 | 2.0 |
+| Sykora | 3595 | 2.5 | 2.0 |
+| akimbo | 3595 | 2.5 | 3.0 |
+| Ynode | 3594 | 2.5 | 2.0 |
+| Oxide | 3588 | 3.5 | 2.0 |
+| Turbulence | 3583 | 1.5 | 1.5 |
+| Patricia | 3577 | 2.0 | 1.5 |
+| Petrel | 3576 | 1.5 | 1.0 |
+| Endspiel | 3571 | 2.0 | 2.5 |
+| Equisetum | 3571 | 2.0 | 2.0 |
+| pawn | 3571 | 2.5 | 3.0 |
+| Altair | 3569 | 2.5 | 2.5 |
+| Kociolek | 3568 | 2.5 | 2.5 |
+| Minic | 3564 | 3.0 | 3.0 |
+| RodentV | 3564 | 1.5 | 2.5 |
+| Rice | 3559 | 2.5 | 2.5 |
+| Quirky | 3557 | 2.5 | 2.0 |
+| Serendipity | 3556 | 2.0 | 2.5 |
+| Yukari | 3554 | 2.5 | 1.5 |
+| Sapling | 3547 | 3.0 | 3.0 |
+| Sirius | 3546 | 2.0 | 2.5 |
+| Gyatso | 3542 | 3.0 | 1.5 |
+| Panda | 3540 | 2.5 | 3.0 |
+| Wasp | 3540 | 3.0 | 1.5 |
+| Leorik | 3536 | 3.5 | 2.5 |
+| Winter | 3535 | 1.5 | 3.5 |
+| Willow | 3529 | 3.0 | 2.5 |
+| Tucano | 3527 | 3.0 | 3.5 |
+| Carp | 3520 | 2.5 | 2.5 |
+| Smallbrain | 3518 | 3.5 | 3.0 |
+| Midnight | 3515 | 3.5 | 3.5 |
+| Marvin | 3513 | 3.5 | 3.0 |
+| Bagatur | 3502 | 4.0 | 3.0 |
+| Lunar | 3496 | 2.5 | 2.5 |
+| Saturn | 3496 | 3.0 | 3.0 |
+| Schoenemann | 3480 | 3.0 | 2.5 |
+| Grail | 3475 | 3.0 | 2.0 |
+
+=== WON POSITIONS THAT ENDED IN A DRAW in the real-clock matches g53p6 (tools/bug_rep_audit.py --all: the engine's own score at least +2.5 on each of its last four moves; '3.0' is the id name of the match build = 5.3)
+g53p6_3p0.03.pgn           games  8000 | draws  4153 | draw reasons {'Draw by 3-fold repetition': 3409, 'Draw by fifty moves rule': 325, 'Draw by insufficient mating material': 408, 'Draw by stalemate': 11} | thrown-away wins: {'5.2 Draw by fifty moves ru': 26, '3.0 Draw by 3-fold repetit': 13, '3.0 Draw by fifty moves ru': 12, '5.2 Draw by 3-fold repetit': 11, '3.0 Draw by insufficient m': 1, '5.2 Draw by insufficient m': 1}
+g53p6_5p0.1.pgn            games  3000 | draws  1569 | draw reasons {'Draw by 3-fold repetition': 1339, 'Draw by fifty moves rule': 94, 'Draw by insufficient mating material': 133, 'Draw by stalemate': 3} | thrown-away wins: {'5.2 Draw by fifty moves ru': 2, '3.0 Draw by fifty moves ru': 3, '3.0 Draw by 3-fold repetit': 2, '5.2 Draw by 3-fold repetit': 1}
