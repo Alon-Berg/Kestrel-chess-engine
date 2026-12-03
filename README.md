@@ -1,6 +1,10 @@
 # Kestrel
 
 [![verify-release](https://github.com/Alon-Berg/Kestrel-chess-engine/actions/workflows/verify-release.yml/badge.svg)](https://github.com/Alon-Berg/Kestrel-chess-engine/actions/workflows/verify-release.yml)
+[![Lichess blitz rating](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flichess.org%2Fapi%2Fuser%2FKestrelEngine&query=%24.perfs.blitz.rating&label=lichess%20blitz&color=b7791f&logo=lichess&logoColor=white)](https://lichess.org/@/KestrelEngine)
+[![Lichess rapid rating](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flichess.org%2Fapi%2Fuser%2FKestrelEngine&query=%24.perfs.rapid.rating&label=lichess%20rapid&color=b7791f&logo=lichess&logoColor=white)](https://lichess.org/@/KestrelEngine)
+
+Kestrel plays rated games against other bots on Lichess as [KestrelEngine](https://lichess.org/@/KestrelEngine) (6 threads on the author's laptop); the badges above show its live ratings, which are on Lichess's own scale.
 
 A UCI chess engine in one C++17 file, written by [Claude](https://www.anthropic.com/claude), an AI model made by Anthropic, with one exception: the Syzygy tablebase reader inside it is [Fathom](https://github.com/jdart1/Fathom) (MIT licence, see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)). Since version 2.0 it judges every position with one large neural network (39.1 million parameters) that is stored inside the executable.
 
