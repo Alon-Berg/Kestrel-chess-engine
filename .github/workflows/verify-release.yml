@@ -11,7 +11,7 @@ on:
       tag:
         description: "Release tag whose published files are tested"
         required: false
-        default: "v6.0"
+        default: "v6.0.1"
   push:
     paths:
       - ".github/workflows/verify-release.yml"
@@ -37,10 +37,12 @@ on:
       - "src/kestrel_5_3.cpp"
       - "src/kestrel_6_0_base.cpp"
       - "src/kestrel_6_0.cpp"
+      - "src/kestrel_6_0_1_base.cpp"
+      - "src/kestrel_6_0_1.cpp"
 
 env:
   REPO: Alon-Berg/Kestrel-chess-engine
-  TAG: ${{ github.event.inputs.tag || 'v6.0' }}
+  TAG: ${{ github.event.inputs.tag || 'v6.0.1' }}
 
 jobs:
   shipped-binaries:
@@ -76,7 +78,7 @@ jobs:
           uname -a || true
       - name: Depth-12 bench must give the recorded node count
         run: |
-          case "$TAG" in v2.1|v2.2|v2.3) EXPECT=1051844;; v2.0) EXPECT=934326;; v3.0|v3.1|v3.2) EXPECT=859322;; v4.0|v4.1) EXPECT=712768;; v4.2) EXPECT=662820;; v5.0|v5.1) EXPECT=407653;; v5.2) EXPECT=452430;; v5.3) EXPECT=527018;; v6.0) EXPECT=443676;; *) EXPECT="";; esac
+          case "$TAG" in v2.1|v2.2|v2.3) EXPECT=1051844;; v2.0) EXPECT=934326;; v3.0|v3.1|v3.2) EXPECT=859322;; v4.0|v4.1) EXPECT=712768;; v4.2) EXPECT=662820;; v5.0|v5.1) EXPECT=407653;; v5.2) EXPECT=452430;; v5.3) EXPECT=527018;; v6.0) EXPECT=443676;; v6.0.1) EXPECT=333591;; *) EXPECT="";; esac
           OUT=$("$EXE" bench 12 | tail -n 1); echo "$OUT"
           if [ -n "$EXPECT" ]; then echo "$OUT" | grep -q "nodes $EXPECT " || { echo "bench differs from $EXPECT"; exit 1; }; fi
       - name: UCI smoke test
@@ -103,7 +105,7 @@ jobs:
   tablebases:
     name: Syzygy on ${{ matrix.asset }}
     # Syzygy support starts with 3.0
-    if: ${{ !startsWith(github.event.inputs.tag || 'v6.0', 'v2.') && !startsWith(github.event.inputs.tag || 'v6.0', 'v1.') }}
+    if: ${{ !startsWith(github.event.inputs.tag || 'v6.0.1', 'v2.') && !startsWith(github.event.inputs.tag || 'v6.0.1', 'v1.') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
@@ -248,6 +250,11 @@ jobs:
           curl -fsSL -o kestrel_net.bin "https://github.com/${REPO}/releases/download/${TAG}/kestrel_net_${VER//./_}.bin"
           python tests/robust_test.py "$EXE" kestrel_net.bin | tee o.txt
           grep -F "robust_test: PASS" o.txt
+      - name: King, bishop and knight against a bare king must be mated inside the fifty-move rule (6.0.1 and later)
+        if: ${{ !startsWith(env.TAG, 'v1.') && !startsWith(env.TAG, 'v2.') && !startsWith(env.TAG, 'v3.') && !startsWith(env.TAG, 'v4.') && !startsWith(env.TAG, 'v5.') && env.TAG != 'v6.0' }}
+        run: |
+          python tests/bare_king_test.py "$EXE" | tee o.txt
+          grep -F "bare_king_test: PASS" o.txt
 
   sanitizers:
     name: AddressSanitizer + UBSan on Linux
@@ -263,9 +270,9 @@ jobs:
           python-version: "3.12"
       - run: pip install chess
       - name: Network file
-        run: curl -fsSL -o kestrel_net.bin "https://github.com/${REPO}/releases/download/v6.0/kestrel_net_6_0.bin"
+        run: curl -fsSL -o kestrel_net.bin "https://github.com/${REPO}/releases/download/v6.0.1/kestrel_net_6_0_1.bin"
       - name: Compile with clang, AddressSanitizer and UBSan
-        run: clang++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -DNDEBUG -pthread -o kestrel_asan src/kestrel_6_0.cpp
+        run: clang++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined -DNDEBUG -pthread -o kestrel_asan src/kestrel_6_0_1.cpp
       - name: Accumulator self-test under the sanitizers
         run: |
           set +e
@@ -334,16 +341,16 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
-      - name: Network file (the network of 6.0, a new network, kestrel_net_6_0.bin of the release; the assembler reads it from the current directory)
-        run: curl -fsSL -o kestrel_net.bin "https://github.com/${REPO}/releases/download/v6.0/kestrel_net_6_0.bin"
-      - name: src/kestrel_6_0.cpp must be the output of scripts/make_threads.py
+      - name: Network file (the network of 6.0 and 6.0.1, the same file, kestrel_net_6_0_1.bin of the release; the assembler reads it from the current directory)
+        run: curl -fsSL -o kestrel_net.bin "https://github.com/${REPO}/releases/download/v6.0.1/kestrel_net_6_0_1.bin"
+      - name: src/kestrel_6_0_1.cpp must be the output of scripts/make_threads.py
         run: |
-          python3 scripts/make_threads.py 128 generated.cpp --src src/kestrel_6_0_base.cpp --id-name "Kestrel 6.0"
-          cmp generated.cpp src/kestrel_6_0.cpp
-      - name: Compile src/kestrel_6_0.cpp
+          python3 scripts/make_threads.py 128 generated.cpp --src src/kestrel_6_0_1_base.cpp --id-name "Kestrel 6.0.1"
+          cmp generated.cpp src/kestrel_6_0_1.cpp
+      - name: Compile src/kestrel_6_0_1.cpp
         run: |
-          if [ "$RUNNER_OS" = "macOS" ]; then clang++ -std=c++17 -O3 -DNDEBUG -pthread -o kestrel src/kestrel_6_0.cpp
-          else g++ -std=c++17 -O3 -DNDEBUG -pthread -o kestrel src/kestrel_6_0.cpp; fi
+          if [ "$RUNNER_OS" = "macOS" ]; then clang++ -std=c++17 -O3 -DNDEBUG -pthread -o kestrel src/kestrel_6_0_1.cpp
+          else g++ -std=c++17 -O3 -DNDEBUG -pthread -o kestrel src/kestrel_6_0_1.cpp; fi
       - name: Depth-12 bench must give the number recorded in tests/BENCH
         run: |
           EXPECT=$(tr -d '\r\n ' < tests/BENCH)
