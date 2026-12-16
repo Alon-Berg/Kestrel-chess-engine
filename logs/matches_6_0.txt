@@ -1,0 +1,62 @@
+Kestrel 6.0: the numbers behind the release (copied from the working files of the laptop; the PGN files are not part of the repository).
+Elo = Elo of the first engine with its 95 % interval (fastchess: pentanomial, game pairs with colours swapped); 'A' / 'B' are the names used by fastchess in the matches (A = the new engine, B = the packaged 5.3 unless stated).
+In these working files the new engine is called c1g (the build of the 6.0 source with one search copy; its id name is still the stale 'Kestrel 3.0'), c60bs6 is the program of 5.3 with the new network only, x60b / s60a / base53t are test builds with tuning options (base53t = the program of 5.3).
+
+=== REAL-CLOCK MATCHES against the packaged 5.3 (fastchess, 1 thread, Hash 64, no adjudication, quiet laptop, 3 s + 0.03 s per game, the same opening for both games of a pair)
+g60c1_3p0.03 = the first match (8,000 games, its interval included zero); g60c1b_3p0.03 = the second match with another random draw of the opening positions (16,000 games); the figure of the release pools both.
+12-15 07:52  g60c1_3p0.03: A=c1g/kestrel.exe [] vs B=kestrel_release_5_3/Kestrel-5.3-windows-x86-64-v3.exe [], 3+0.03, 4000 rounds x2 (206 min): Elo of A 2.21 +/- 3.42, games 8000, W 1944 L 1893 D 4163 | terminations {'normal': 8000}
+12-15 16:05  g60c1b_3p0.03: A=c1g/kestrel.exe [] vs B=kestrel_release_5_3/Kestrel-5.3-windows-x86-64-v3.exe [], 3+0.03, 8000 rounds x2 (410 min): Elo of A 5.89 +/- 2.39, games 16000, W 3943 L 3672 D 8385 | terminations {'normal': 15998, 'time forfeit': 2}
+
+POOLED over both matches (pentanomial, computed from the two PGN files by rel60_facts.py): 24000 games, Elo +4.66 +/- 1.96 (95 % interval +2.70 .. +6.62), W 5887 L 5565 D 12548, time forfeits: A (new) 2, B (5.3) 0
+
+=== EQUAL-NODE MATCHES (1 thread, 100,000 nodes per move, adjudicated, balanced openings)
+b60_c1g_vs53rel_100k = the build of 6.0 (c1g) against the packaged 5.3 exe; b60_s1_flagsA_soup_vs53 = test build of 6.0 (s60a) against the test build of 5.3 (base53t); b60_f_bundleA = the twelve switches alone on the program of 5.3 (base53t);
+b60_ttpv100 = the option T_LmrTtp = 100 alone (a TT-PV reduction, NOT part of 6.0: the constant is 0)
+12-14 19:28  b60_f_bundleA: A=base53t/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13'] vs B=base53t/kestrel.exe [], nodes=100000 [adjudicated], 3000 rounds x2 (147 min): Elo of A 5.33 +/- 4.13, games 6000, W 739 L 647 D 4614 | terminations {'normal': 2586, 'adjudication': 3414}
+12-14 22:47  b60_ttpv100: A=x60b/kestrel.exe ['T_LmrTtp=100'] vs B=x60b/kestrel.exe [], nodes=100000 [adjudicated], 2000 rounds x2 (199 min): Elo of A 3.65 +/- 5.08, games 4000, W 492 L 450 D 3058 | terminations {'normal': 1662, 'adjudication': 2338}
+12-15 03:02  b60_s1_flagsA_soup_vs53: A=s60a/kestrel.exe [] vs B=base53t/kestrel.exe [], nodes=100000 [adjudicated], 4000 rounds x2 (255 min): Elo of A 6.38 +/- 3.60, games 8000, W 1026 L 879 D 6095 | terminations {'normal': 3313, 'adjudication': 4687}
+12-15 18:13  b60_c1g_vs53rel_100k: A=c1g/kestrel.exe [] vs B=kestrel_release_5_3/Kestrel-5.3-windows-x86-64-v3.exe [], nodes=100000 [adjudicated], 2000 rounds x2 (128 min): Elo of A 5.30 +/- 5.16, games 4000, W 524 L 463 D 3013 | terminations {'normal': 1649, 'adjudication': 2351}
+
+=== THE NEW NETWORK ALONE on the program of 5.3 (c60bs6, the average of six networks), real clock 3 s + 0.03 s, against the packaged 5.3 (the first match of this network, played on 2026-12-03; 54 of its 8,000 games ended with a time forfeit, the cause was not examined)
+12-03 22:34  c60bs6_3p0.03: A=c60bs6/kestrel.exe [] vs B=kestrel_release_5_3/Kestrel-5.3-windows-x86-64-v3.exe [], 3+0.03, 4000 rounds x2 (205 min): Elo of A 2.69 +/- 3.41, games 8000, W 1910 L 1848 D 4242 | terminations {'normal': 7946, 'time forfeit': 54}
+
+=== SANITY with 4 threads (200 games, 6 s + 0.06 s, c1g against the packaged 5.3, both with Threads 4 in the matches of the script; no crash, no illegal move)
+12-15 18:35  g60Kestrel60_thr4: A=c1g/kestrel.exe [] vs B=kestrel_release_5_3/Kestrel-5.3-windows-x86-64-v3.exe [], 6+0.06, 100 rounds x2 (20 min): Elo of A 3.47 +/- 15.22, games 200, W 39 L 37 D 124 | terminations {'normal': 200}
+
+=== SINGLE CHANGES tested on top of the twelve switches (100,000 nodes per move, 4,000 games each) and NOT adopted (only a clear gain was to be adopted)
+12-15 04:25  b60_nmp_s8_onA: A=x60b/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13', 'T_NmpM=0', 'T_NmpS=8'] vs B=x60b/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13'], nodes=100000 [adjudicated], 2000 rounds x2 (83 min): Elo of A -5.13 +/- 5.10, games 4000, W 449 L 508 D 3043 | terminations {'normal': 1702, 'adjudication': 2298}
+12-15 09:13  b60_nmp_m100s10_onA: A=x60b/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13', 'T_NmpM=100', 'T_NmpS=10'] vs B=x60b/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13'], nodes=100000 [adjudicated], 2000 rounds x2 (81 min): Elo of A -5.82 +/- 5.07, games 4000, W 441 L 508 D 3051 | terminations {'normal': 1670, 'adjudication': 2330}
+12-16 05:04  b60_nmpcut_onA: A=x60b/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13', 'T_NmpCut=1'] vs B=x60b/kestrel.exe ['V31Flags=251', 'K22Flags=13', 'K31Flags=6', 'K32Flags=13'], nodes=100000 [adjudicated], 2000 rounds x2 (188 min): Elo of A -9.30 +/- 5.13, games 4000, W 422 L 529 D 3049 | terminations {'normal': 1702, 'adjudication': 2298}
+
+=== MATCHED ROSTER TEST at 2 min + 1 s (tools/run_est_2m1.py, tools/run_est_w8.py, rate60_roster.py): 6.0 and 5.3 played 2 games (colours swapped, one balanced opening per opponent, the same for both versions) against each of the 100 other engines, 3 passes, one thread, Hash 128, no book
+Kestrel60: 282.0 / 600 games (57W 93L 450D) vs 100 opponents (300 files): rating 3643  95% 3633 - 3654  rank 61 of 101   left out: none   terminations {'normal': 600}
+Kestrel53: 265.5 / 600 games (39W 108L 453D) vs 100 opponents (300 files): rating 3628  95% 3618 - 3637  rank 65 of 101   left out: none   terminations {'normal': 600}
+MATCHED DIFFERENCE Kestrel60 - Kestrel53: +15.5 Elo  (bootstrap 95% +3.8 .. +28.0; 100 common opponents; points 282.0/600 vs 265.5/600; P(diff < 0) = 0.3 %)
+
+Clock use and colour split of each version in the same games (tools/rate_est_2m1.py; its ratings are on the older 5+0.1 scale of the 2026-11-21 redo, the clock lines are the point here):
+[Kestrel60]
+tags est2m1Kestrel60p1,est2m1Kestrel60p2,est2m1Kestrel60p3 | pair files missing: 0 | opponents with games: 100 | games: 600
+Kestrel60: 292.5 / 600 (74W 89L 437D), score 48.8 %
+  rating on the CCRL Blitz scale of the 5+0.1 redo (fixed roster ratings): 3637   95 % 3625 - 3648   would rank 52 of 101
+  cross-check against the ACTUAL CCRL Blitz ratings of the 87 engines that have one: 3628   95 % 3612 - 3643
+  as White 50.7 % of 300, as Black 46.8 % of 300
+  vs top third (mean roster rating 3746): 72.0 / 198 = 36.4 %
+  vs middle third (mean roster rating 3644): 94.5 / 198 = 47.7 %
+  vs bottom third (mean roster rating 3543): 126.0 / 204 = 61.8 %
+  terminations: {'normal': 600}
+  clock use of Kestrel60: 45358 moves, mean 2.31 s per move (231 % of the increment), median 1.75, p95 5.96, max 27.4; mean depth 26.4; clock left at the end (computed) mean 20.8 s median 12.0 min 1.9; mean game 152 plies
+[Kestrel53]
+tags est2m1Kestrel53p1,est2m1Kestrel53p2,est2m1Kestrel53p3 | pair files missing: 0 | opponents with games: 100 | games: 600
+Kestrel53: 277.0 / 600 (59W 105L 436D), score 46.2 %
+  rating on the CCRL Blitz scale of the 5+0.1 redo (fixed roster ratings): 3624   95 % 3613 - 3635   would rank 56 of 101
+  cross-check against the ACTUAL CCRL Blitz ratings of the 87 engines that have one: 3611   95 % 3595 - 3627
+  as White 49.0 % of 300, as Black 43.3 % of 300
+  vs top third (mean roster rating 3746): 64.0 / 198 = 32.3 %
+  vs middle third (mean roster rating 3644): 90.0 / 198 = 45.5 %
+  vs bottom third (mean roster rating 3543): 123.0 / 204 = 60.3 %
+  terminations: {'normal': 600}
+  clock use of Kestrel53: 47155 moves, mean 2.20 s per move (220 % of the increment), median 1.75, p95 5.38, max 23.4; mean depth 24.5; clock left at the end (computed) mean 25.6 s median 20.7 min 1.9; mean game 158 plies
+
+=== WON POSITIONS THAT ENDED IN A DRAW in the real-clock matches (tools/bug_rep_audit.py --all: the engine's own score at least +2.5 on each of its last four moves; '3.0' is the id name of the match build = 6.0)
+g60c1_3p0.03.pgn           games  8000 | draws  4163 | draw reasons {'Draw by 3-fold repetition': 3518, 'Draw by insufficient mating material': 343, 'Draw by fifty moves rule': 285, 'Draw by stalemate': 17} | thrown-away wins: {'3.0 Draw by 3-fold repetit': 19, '5.3 Draw by fifty moves ru': 17, '5.3 Draw by 3-fold repetit': 9, '3.0 Draw by insufficient m': 3, '3.0 Draw by stalemate': 1, '3.0 Draw by fifty moves ru': 29}
+g60c1b_3p0.03.pgn          games 16000 | draws  8385 | draw reasons {'Draw by 3-fold repetition': 7021, 'Draw by insufficient mating material': 766, 'Draw by fifty moves rule': 570, 'Draw by stalemate': 28} | thrown-away wins: {'3.0 Draw by fifty moves ru': 47, '5.3 Draw by fifty moves ru': 35, '5.3 Draw by 3-fold repetit': 15, '3.0 Draw by 3-fold repetit': 35, '3.0 Draw by insufficient m': 3, '3.0 Draw by stalemate': 2}
