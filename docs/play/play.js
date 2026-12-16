@@ -4,16 +4,16 @@ import { BoardView, pieceGlyph } from './board.js';
 import { Engine, parseInfo } from './engine.js';
 import { LEVELS, chooseMove } from './levels.js';
 
-const VERSION = '5.2';
+const VERSION = '6.0';
 const CONFIG = {
   wasmUrl: 'kestrel.wasm',
   wasmNoSimdUrl: 'kestrel-nosimd.wasm',
-  netUrl: 'kestrel_net_5_0.pk.gz',   // the network of 5.0, 5.1 and 5.2 (the same file) as made by scripts/pack_net.py
+  netUrl: 'kestrel_net_6_0.pk.gz',   // the network of 6.0 as made by scripts/pack_net.py
   netSize: 38576736,                 // bytes of the network file once unpacked
-  netSha256: '28fea24937cd086198534c4a24bdb6d117326d2919debb2dbbb86cc5dca3f74c',
+  netSha256: 'd430d2ec6923a03cfd51acfdbf2bd2c5b49aa1765b5490078e2c2f1743f87ec7',
   shuffleStart: 64, shuffleCount: 0,      // layout of the packed file (see pack_net.py)
-  netDownloadSize: 28735517,         // about as many bytes are downloaded (only used for the progress bar when the server hides the size)
-  cacheName: 'kestrel-net-5.0',
+  netDownloadSize: 28738615,         // about as many bytes are downloaded (only used for the progress bar when the server hides the size)
+  cacheName: 'kestrel-net-6.0',
   hash: 32,                          // MB of hash table
 };
 
