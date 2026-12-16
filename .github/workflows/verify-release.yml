@@ -68,7 +68,7 @@ jobs:
           VER="${TAG#v}"
           curl -fsSL -o "pkg.${{ matrix.ext }}" "https://github.com/${REPO}/releases/download/${TAG}/Kestrel-${VER}-${{ matrix.asset }}.${{ matrix.ext }}"
           mkdir pkg
-          if [ "${{ matrix.ext }}" = "zip" ]; then unzip -q pkg.zip -d pkg; else tar xzf pkg.tar.gz -C pkg; fi
+          if [ "${{ matrix.ext }}" = "zip" ]; then if command -v unzip >/dev/null 2>&1; then unzip -q pkg.zip -d pkg; else powershell -NoProfile -Command "Expand-Archive -Force -Path pkg.zip -DestinationPath pkg"; fi; else tar xzf pkg.tar.gz -C pkg; fi
           EXE=$(find pkg -type f \( -name kestrel -o -name kestrel.exe \) | head -n 1)
           chmod +x "$EXE" || true
           echo "EXE=$EXE" >> "$GITHUB_ENV"
@@ -128,7 +128,7 @@ jobs:
           VER="${TAG#v}"
           curl -fsSL -o "pkg.${{ matrix.ext }}" "https://github.com/${REPO}/releases/download/${TAG}/Kestrel-${VER}-${{ matrix.asset }}.${{ matrix.ext }}"
           mkdir pkg
-          if [ "${{ matrix.ext }}" = "zip" ]; then unzip -q pkg.zip -d pkg; else tar xzf pkg.tar.gz -C pkg; fi
+          if [ "${{ matrix.ext }}" = "zip" ]; then if command -v unzip >/dev/null 2>&1; then unzip -q pkg.zip -d pkg; else powershell -NoProfile -Command "Expand-Archive -Force -Path pkg.zip -DestinationPath pkg"; fi; else tar xzf pkg.tar.gz -C pkg; fi
           EXE=$(find pkg -type f \( -name kestrel -o -name kestrel.exe \) | head -n 1)
           chmod +x "$EXE" || true
           EXE="$(pwd)/$EXE"; EXE=$(cygpath -w "$EXE" 2>/dev/null || echo "$EXE")
