@@ -1,0 +1,317 @@
+Kestrel 6.0.1: measurements for the bug fix of the endings with a bare king (the bug hunt after the release of 6.0, 2026-12-16).
+What was measured, in this order: (1) the basic endings in the 24,000 games of the matches of 6.0; (2) 300 random won positions with king, bishop and knight against a king, the engine against itself (every position twice with the colours exchanged, 60,000 nodes per move, Hash 32 MB, one thread; the positions are checked as won with the Syzygy 3-4-5 files and were drawn with a fixed seed, the same for every program; a game counts as converted when it ends in checkmate, the other endings are the fifty-move rule, a threefold repetition or the loss of a piece); (3) which part of the fix matters (development builds of 6.0 with the tuning options); (4) the other endings; (5) tests/bare_king_test.py; (6) how many searches differ between 6.0 and 6.0.1; (7) a match of 6.0.1 against 6.0.
+In the PGN files of the 6.0 matches the engine named 'Kestrel 3.0' is the build of 6.0 (the name of the development build) and 'Kestrel 5.3' is 5.3.
+
+===== (1) endings with a bare king in the 24,000 games of the matches of 6.0 (tools: basic_mates_audit.py; columns: games, mate, fifty-move rule, repetition, other, time forfeits | median plies) =====
+DRAW g60c1_3p0.03.pgn KBN Kestrel 3.0 round 18: strong side white reached it at ply 139, game ended after 231 plies (repetition) | final 5B2/2k5/8/5N1K/8/8/8/8 b - - 92 116
+DRAW g60c1_3p0.03.pgn KBN Kestrel 5.3 round 30: strong side white reached it at ply 173, game ended after 273 plies (fifty-move) | final 8/k7/2K2B2/5N2/8/8/8/8 b - - 100 137
+DRAW g60c1_3p0.03.pgn KBN Kestrel 5.3 round 41: strong side black reached it at ply 154, game ended after 250 plies (repetition) | final 7n/2K5/8/2k5/8/8/8/b7 w - - 96 126
+DRAW g60c1_3p0.03.pgn KBN Kestrel 3.0 round 43: strong side white reached it at ply 156, game ended after 249 plies (repetition) | final 8/8/1B6/8/6N1/5K2/8/7k w - - 93 126
+DRAW g60c1_3p0.03.pgn KBN Kestrel 5.3 round 176: strong side white reached it at ply 182, game ended after 272 plies (repetition) | final 2k5/8/2K3N1/8/8/1B6/8/8 b - - 90 137
+DRAW g60c1_3p0.03.pgn KBBN Kestrel 3.0 round 1620: strong side black reached it at ply 149, game ended after 253 plies (repetition) | final 3n4/b7/8/8/8/5k2/8/5K2 w - - 99 128
+DRAW g60c1b_3p0.03.pgn KNN Kestrel 3.0 round 2419: strong side white reached it at ply 288, game ended after 318 plies (repetition) | final 8/8/6NN/8/2k4K/8/8/8 b - - 30 160
+DRAW g60c1b_3p0.03.pgn KQBN Kestrel 5.3 round 3086: strong side white reached it at ply 165, game ended after 259 plies (repetition) | final 8/8/8/8/3B4/8/2kNK3/8 b - - 93 130
+DRAW g60c1b_3p0.03.pgn KRBN Kestrel 5.3 round 5080: strong side white reached it at ply 100, game ended after 207 plies (fifty-move) | final 8/8/2K3B1/k7/8/2N5/8/8 w - - 100 105
+DRAW g60c1b_3p0.03.pgn KRBN Kestrel 5.3 round 6344: strong side white reached it at ply 163, game ended after 268 plies (fifty-move) | final 8/8/5K2/2k1NB2/8/8/8/8 w - - 100 135
+games read: 24000
+ending   engine          games      mate  fifty-move  repetition     other    loss | plies from first such position to the end (median)
+KQR      Kestrel 3.0       192       192           0           0         0       0 | 6.0
+KQR      Kestrel 5.3        90        90           0           0         0       0 | 4.0
+KRB      Kestrel 3.0       161       153           0           0         8       0 | 18
+KRB      Kestrel 5.3        82        78           0           0         4       0 | 14.0
+KBN      Kestrel 3.0       137        42          68          24         3       0 | 100
+KBN      Kestrel 5.3        91        34          44          12         1       0 | 99
+KQB      Kestrel 3.0       122       119           0           0         3       0 | 10.0
+KQB      Kestrel 5.3        94        92           0           0         2       0 | 8.0
+KQQ      Kestrel 3.0       118       118           0           0         0       0 | 4.0
+KQQ      Kestrel 5.3        80        80           0           0         0       0 | 4.0
+KRN      Kestrel 3.0        95        92           0           0         3       0 | 20
+KRN      Kestrel 5.3        56        54           0           0         2       0 | 18.0
+KQN      Kestrel 3.0        61        60           0           0         1       0 | 12
+KQN      Kestrel 5.3        59        58           0           0         1       0 | 10
+KQBN     Kestrel 3.0        40        40           0           0         0       0 | 7.0
+KQBN     Kestrel 5.3        27        26           0           1         0       0 | 6
+KQRB     Kestrel 3.0        45        45           0           0         0       0 | 4
+KQRB     Kestrel 5.3        17        17           0           0         0       0 | 2
+KRR      Kestrel 3.0        41        41           0           0         0       0 | 10
+KRR      Kestrel 5.3        20        20           0           0         0       0 | 9.0
+KQRN     Kestrel 3.0        37        37           0           0         0       0 | 4
+KQRN     Kestrel 5.3        22        22           0           0         0       0 | 6.0
+KQQB     Kestrel 3.0        30        30           0           0         0       0 | 2.0
+KQQB     Kestrel 5.3        16        16           0           0         0       0 | 2.0
+KQQR     Kestrel 3.0        32        32           0           0         0       0 | 4.0
+KQQR     Kestrel 5.3         9         9           0           0         0       0 | 2
+KQQN     Kestrel 3.0        22        22           0           0         0       0 | 4.0
+KQQN     Kestrel 5.3        11        11           0           0         0       0 | 4
+KBB      Kestrel 3.0        19        14           0           0         5       0 | 30
+KBB      Kestrel 5.3         5         5           0           0         0       0 | 30
+KRBN     Kestrel 3.0         9         8           0           0         1       0 | 14
+KRBN     Kestrel 5.3         9         7           2           0         0       0 | 16
+KQBB     Kestrel 3.0        10        10           0           0         0       0 | 4.5
+KQBB     Kestrel 5.3         3         3           0           0         0       0 | 4
+KQNN     Kestrel 3.0         5         5           0           0         0       0 | 8
+KQNN     Kestrel 5.3         6         6           0           0         0       0 | 9.0
+KQRR     Kestrel 3.0         8         8           0           0         0       0 | 4.0
+KQRR     Kestrel 5.3         3         3           0           0         0       0 | 6
+KRRB     Kestrel 3.0         8         8           0           0         0       0 | 7.0
+KNN      Kestrel 5.3         4         0           0           0         4       0 | 3.0
+KRRN     Kestrel 3.0         6         6           0           0         0       0 | 4.0
+KRNN     Kestrel 3.0         3         3           0           0         0       0 | 10
+KBBN     Kestrel 3.0         3         2           0           1         0       0 | 48
+KRBB     Kestrel 3.0         3         3           0           0         0       0 | 12
+
+===== (2) king, bishop and knight against a king, 300 positions =====
+kpk_53: exe kestrel_release_5_3/Kestrel-5.3-windows-x86-64-v3.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.0
+  DTZ21-40  games   48 | mate   46 ( 95.8 %) | fifty-move    2 | repetition    0 | other   0 | median plies 39.5
+  DTZ41-60  games  518 | mate  266 ( 51.4 %) | fifty-move  162 | repetition   88 | other   2 | median plies 88.0
+  DTZ>60    games   18 | mate    6 ( 33.3 %) | fifty-move   10 | repetition    2 | other   0 | median plies 100.0
+  ALL       games  600 | mate  334 ( 55.7 %) | fifty-move  174 | repetition   90 | other   2 | median plies 80.0
+kpk_60: exe kestrel_release_6_0/Kestrel-6.0-windows-x86-64-v3.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.5
+  DTZ21-40  games   48 | mate   44 ( 91.7 %) | fifty-move    0 | repetition    4 | other   0 | median plies 44.0
+  DTZ41-60  games  518 | mate  268 ( 51.7 %) | fifty-move  154 | repetition   92 | other   4 | median plies 86.0
+  DTZ>60    games   18 | mate   10 ( 55.6 %) | fifty-move    8 | repetition    0 | other   0 | median plies 80.0
+  ALL       games  600 | mate  338 ( 56.3 %) | fifty-move  162 | repetition   96 | other   4 | median plies 79.0
+PK DONE Wed Dec 16 20:29:50 JST 2026
+(no result for kpk2_601_BN in kbn_pk2_summary.txt)
+kref_sf: exe stockfish/stockfish-windows-x86-64-universal.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 14.5
+  DTZ21-40  games   48 | mate   48 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 42.5
+  DTZ41-60  games  518 | mate  510 ( 98.5 %) | fifty-move    8 | repetition    0 | other   0 | median plies 58.0
+  DTZ>60    games   18 | mate   18 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 66.0
+  ALL       games  600 | mate  592 ( 98.7 %) | fifty-move    8 | repetition    0 | other   0 | median plies 57.0
+kref_berserk: exe Berserk/berserk-14-avx2-pext.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 14.5
+  DTZ21-40  games   48 | mate   48 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 37.5
+  DTZ41-60  games  518 | mate  490 ( 94.6 %) | fifty-move   28 | repetition    0 | other   0 | median plies 58.0
+  DTZ>60    games   18 | mate   14 ( 77.8 %) | fifty-move    4 | repetition    0 | other   0 | median plies 66.0
+  ALL       games  600 | mate  568 ( 94.7 %) | fifty-move   32 | repetition    0 | other   0 | median plies 56.0
+kref_obsidian: exe Obsidian/Obsidian160-avx2.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate    6 ( 37.5 %) | fifty-move   10 | repetition    0 | other   0 | median plies 100.0
+  DTZ21-40  games   48 | mate    6 ( 12.5 %) | fifty-move   40 | repetition    0 | other   2 | median plies 100.0
+  DTZ41-60  games  518 | mate   18 (  3.5 %) | fifty-move  496 | repetition    2 | other   2 | median plies 100.0
+  DTZ>60    games   18 | mate    0 (  0.0 %) | fifty-move   18 | repetition    0 | other   0 | median plies 100.0
+  ALL       games  600 | mate   30 (  5.0 %) | fifty-move  564 | repetition    2 | other   4 | median plies 100.0
+REFS DONE Wed Dec 16 20:08:54 JST 2026
+kmx_k_vs_sf: exe kestrel_release_6_0/Kestrel-6.0-windows-x86-64-v3.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  A strong  games  300 | mate  208 ( 69.3 %) | fifty-move   53 | repetition   39 | other   0 | median plies 57.0
+  B strong  games  300 | mate  299 ( 99.7 %) | fifty-move    1 | repetition    0 | other   0 | median plies 61.0
+  ALL       games  600 | mate  507 ( 84.5 %) | fifty-move   54 | repetition   39 | other   0 | median plies 60.0
+MIXED DONE Wed Dec 16 20:04:22 JST 2026
+(kpk_53 = the packaged 5.3, kpk_60 = the packaged 6.0, kpk2_601_BN = the packaged 6.0.1; kref_* = other engines for comparison; kmx_k_vs_sf = the packaged 6.0 as the stronger side against Stockfish as the defender and the other way round.)
+
+===== (3) which part of the fix matters (development build of 6.0 with tuning options, the same 300 positions) =====
+-- 6.0 as it is
+kv0_base: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.5
+  DTZ21-40  games   48 | mate   44 ( 91.7 %) | fifty-move    0 | repetition    4 | other   0 | median plies 44.0
+  DTZ41-60  games  518 | mate  268 ( 51.7 %) | fifty-move  154 | repetition   92 | other   4 | median plies 86.0
+  DTZ>60    games   18 | mate   10 ( 55.6 %) | fifty-move    8 | repetition    0 | other   0 | median plies 80.0
+  ALL       games  600 | mate  338 ( 56.3 %) | fifty-move  162 | repetition   96 | other   4 | median plies 79.0
+-- T_K52F=496: the mop-up replaces the evaluation
+kv1_replace: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.5
+  DTZ21-40  games   48 | mate   44 ( 91.7 %) | fifty-move    0 | repetition    4 | other   0 | median plies 43.0
+  DTZ41-60  games  518 | mate  206 ( 39.8 %) | fifty-move  198 | repetition  112 | other   2 | median plies 93.0
+  DTZ>60    games   18 | mate    2 ( 11.1 %) | fifty-move   10 | repetition    6 | other   0 | median plies 100.0
+  ALL       games  600 | mate  268 ( 44.7 %) | fifty-move  208 | repetition  122 | other   2 | median plies 91.5
+-- T_K52F=465: a repetition counts once
+kv2_rep2: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.5
+  DTZ21-40  games   48 | mate   46 ( 95.8 %) | fifty-move    2 | repetition    0 | other   0 | median plies 40.0
+  DTZ41-60  games  518 | mate  324 ( 62.5 %) | fifty-move  188 | repetition    0 | other   6 | median plies 77.0
+  DTZ>60    games   18 | mate   10 ( 55.6 %) | fifty-move    8 | repetition    0 | other   0 | median plies 100.0
+  ALL       games  600 | mate  396 ( 66.0 %) | fifty-move  198 | repetition    0 | other   6 | median plies 71.0
+-- T_K52F=466
+kv3_ttrp: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 14.5
+  DTZ21-40  games   48 | mate   44 ( 91.7 %) | fifty-move    0 | repetition    4 | other   0 | median plies 40.5
+  DTZ41-60  games  518 | mate  232 ( 44.8 %) | fifty-move  216 | repetition   64 | other   6 | median plies 97.0
+  DTZ>60    games   18 | mate    8 ( 44.4 %) | fifty-move    4 | repetition    6 | other   0 | median plies 90.0
+  ALL       games  600 | mate  300 ( 50.0 %) | fifty-move  220 | repetition   74 | other   6 | median plies 90.0
+-- T_K52F=468
+kv4_r50: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.5
+  DTZ21-40  games   48 | mate   44 ( 91.7 %) | fifty-move    0 | repetition    4 | other   0 | median plies 44.0
+  DTZ41-60  games  518 | mate  258 ( 49.8 %) | fifty-move  178 | repetition   78 | other   4 | median plies 86.0
+  DTZ>60    games   18 | mate   10 ( 55.6 %) | fifty-move    8 | repetition    0 | other   0 | median plies 80.0
+  ALL       games  600 | mate  328 ( 54.7 %) | fifty-move  186 | repetition   82 | other   4 | median plies 79.0
+-- T_KxC=320: a larger corner bonus
+kv5_kxc320: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 15.5
+  DTZ21-40  games   48 | mate   46 ( 95.8 %) | fifty-move    2 | repetition    0 | other   0 | median plies 42.5
+  DTZ41-60  games  518 | mate  268 ( 51.7 %) | fifty-move  128 | repetition  116 | other   6 | median plies 84.0
+  DTZ>60    games   18 | mate    4 ( 22.2 %) | fifty-move   10 | repetition    4 | other   0 | median plies 100.0
+  ALL       games  600 | mate  334 ( 55.7 %) | fifty-move  140 | repetition  120 | other   6 | median plies 78.0
+VARIANTS DONE Wed Dec 16 19:51:01 JST 2026
+-- EvalFlags=0: the evaluation is not scaled by the clock (for all positions)
+kv6_evalflags0: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 14.0
+  DTZ21-40  games   48 | mate   48 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 39.5
+  DTZ41-60  games  518 | mate  484 ( 93.4 %) | fifty-move   20 | repetition   12 | other   2 | median plies 66.0
+  DTZ>60    games   18 | mate   12 ( 66.7 %) | fifty-move    6 | repetition    0 | other   0 | median plies 72.0
+  ALL       games  600 | mate  560 ( 93.3 %) | fifty-move   26 | repetition   12 | other   2 | median plies 64.0
+-- T_KxK=0: no mop-up
+kv7_kxk0: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 14.0
+  DTZ21-40  games   48 | mate   42 ( 87.5 %) | fifty-move    4 | repetition    2 | other   0 | median plies 39.0
+  DTZ41-60  games  518 | mate  212 ( 40.9 %) | fifty-move  190 | repetition  110 | other   6 | median plies 94.0
+  DTZ>60    games   18 | mate    0 (  0.0 %) | fifty-move    8 | repetition   10 | other   0 | median plies 99.0
+  ALL       games  600 | mate  270 ( 45.0 %) | fifty-move  202 | repetition  122 | other   6 | median plies 92.0
+-- T_K52F=465 and EvalFlags=0: both rules off (what 6.0.1 does in these endings)
+kv9_rep2_evalflags0: exe tune/kestrel_tune.exe, tc nodes=60000, endings KBN, 300 positions, 600 games
+  DTZ<=20   games   16 | mate   16 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 14.5
+  DTZ21-40  games   48 | mate   48 (100.0 %) | fifty-move    0 | repetition    0 | other   0 | median plies 41.5
+  DTZ41-60  games  518 | mate  500 ( 96.5 %) | fifty-move   18 | repetition    0 | other   0 | median plies 61.0
+  DTZ>60    games   18 | mate   14 ( 77.8 %) | fifty-move    4 | repetition    0 | other   0 | median plies 92.0
+  ALL       games  600 | mate  578 ( 96.3 %) | fifty-move   22 | repetition    0 | other   0 | median plies 60.0
+VARIANTS2 DONE Wed Dec 16 20:07:38 JST 2026
+-- the first build of 6.0.1 (both rules off for a bare king only)
+(no result for k601_BN in kbn_601_summary.txt)
+
+===== (4) the other endings with a bare king (150 positions each, 300 games, 60,000 nodes per move; the packaged 6.0 and 6.0.1) =====
+(no result for kpk2_60_BB in kbn_pk2_summary.txt)
+(no result for kpk2_601_BB in kbn_pk2_summary.txt)
+(no result for kpk2_60_RB in kbn_pk2_summary.txt)
+(no result for kpk2_601_RB in kbn_pk2_summary.txt)
+(no result for kpk2_60_R in kbn_pk2_summary.txt)
+(no result for kpk2_601_R in kbn_pk2_summary.txt)
+(no result for kpk2_60_Q in kbn_pk2_summary.txt)
+(no result for kpk2_601_Q in kbn_pk2_summary.txt)
+(no result for kpk2_60_RN in kbn_pk2_summary.txt)
+(no result for kpk2_601_RN in kbn_pk2_summary.txt)
+
+===== (5) tests/bare_king_test.py (24 random won positions with king, bishop and knight, 20,000 nodes per move, at least 20 mates) =====
+-- the packaged 6.0:
+game  1 W strong mate        77 plies  8/8/8/N7/8/1K6/B6k/8 w - - 0 1
+game  2 B strong mate        65 plies  8/8/K7/2k5/5b2/8/5n2/8 b - - 0 1
+game  3 W strong repetition  97 plies  8/k7/8/8/8/8/8/1NBK4 w - - 0 1
+game  4 B strong mate        69 plies  8/5b2/8/8/8/7K/4n3/2k5 b - - 0 1
+game  5 W strong mate        41 plies  8/6k1/2N5/5K2/8/8/7B/8 w - - 0 1
+game  6 B strong mate        25 plies  7K/8/8/4n1b1/k7/8/8/8 b - - 0 1
+game  7 W strong repetition  93 plies  N7/8/7K/8/8/8/3B1k2/8 w - - 0 1
+game  8 B strong fifty      100 plies  8/2k5/8/8/5n2/5b2/8/1K6 b - - 0 1
+game  9 W strong fifty      100 plies  2B5/8/5K2/2N5/8/8/8/k7 w - - 0 1
+game 10 B strong mate        45 plies  8/1k4K1/8/8/2n5/b7/8/8 b - - 0 1
+game 11 W strong fifty      100 plies  2k5/8/2N1K3/8/8/8/8/B7 w - - 0 1
+game 12 B strong mate        21 plies  8/8/8/b7/8/8/1K1k4/4n3 b - - 0 1
+game 13 W strong mate        91 plies  8/8/8/2NK4/7B/8/6k1/8 w - - 0 1
+game 14 B strong mate        49 plies  2b4K/8/1n6/5k2/8/8/8/8 b - - 0 1
+game 15 W strong fifty      100 plies  4K3/8/8/7k/8/8/6B1/3N4 w - - 0 1
+game 16 B strong fifty      100 plies  8/1k3n2/3b4/8/K7/8/8/8 b - - 0 1
+game 17 W strong fifty      100 plies  8/2k4K/8/8/4N3/8/8/2B5 w - - 0 1
+game 18 B strong fifty      100 plies  1K6/8/8/8/8/2k1n3/8/4b3 b - - 0 1
+game 19 W strong mate        55 plies  1N6/6K1/8/8/4B3/8/8/3k4 w - - 0 1
+game 20 B strong fifty      100 plies  8/2k3n1/1b6/8/8/8/8/7K b - - 0 1
+game 21 W strong fifty      100 plies  8/8/8/6K1/3N4/B7/8/6k1 w - - 0 1
+game 22 B strong mate        83 plies  8/8/8/6nk/8/4K3/1b6/8 b - - 0 1
+game 23 W strong mate        55 plies  2N5/8/8/8/3B4/5k2/8/4K3 w - - 0 1
+game 24 B strong fifty      100 plies  8/b7/4K3/8/1n6/8/8/4k3 b - - 0 1
+24 games from random won K+B+N against K positions, go nodes 20000: mate 12, fifty-move rule 10, repetition 2, other 0; median 93 plies
+bare_king_test: FAIL (12 of 24 converted, minimum 20; 0 problems)
+-- the packaged 6.0.1 (as run by the release chain):
+game  1 W strong mate        43 plies  8/8/8/N7/8/1K6/B6k/8 w - - 0 1
+game  2 B strong mate        45 plies  8/8/K7/2k5/5b2/8/5n2/8 b - - 0 1
+game  3 W strong mate        95 plies  8/k7/8/8/8/8/8/1NBK4 w - - 0 1
+game  4 B strong mate        79 plies  8/5b2/8/8/8/7K/4n3/2k5 b - - 0 1
+game  5 W strong mate        21 plies  8/6k1/2N5/5K2/8/8/7B/8 w - - 0 1
+game  6 B strong mate        21 plies  7K/8/8/4n1b1/k7/8/8/8 b - - 0 1
+game  7 W strong mate        77 plies  N7/8/7K/8/8/8/3B1k2/8 w - - 0 1
+game  8 B strong mate        67 plies  8/2k5/8/8/5n2/5b2/8/1K6 b - - 0 1
+game  9 W strong mate        59 plies  2B5/8/5K2/2N5/8/8/8/k7 w - - 0 1
+game 10 B strong mate        51 plies  8/1k4K1/8/8/2n5/b7/8/8 b - - 0 1
+game 11 W strong mate        63 plies  2k5/8/2N1K3/8/8/8/8/B7 w - - 0 1
+game 12 B strong mate        23 plies  8/8/8/b7/8/8/1K1k4/4n3 b - - 0 1
+game 13 W strong mate        61 plies  8/8/8/2NK4/7B/8/6k1/8 w - - 0 1
+game 14 B strong mate        95 plies  2b4K/8/1n6/5k2/8/8/8/8 b - - 0 1
+game 15 W strong mate        49 plies  4K3/8/8/7k/8/8/6B1/3N4 w - - 0 1
+game 16 B strong mate        67 plies  8/1k3n2/3b4/8/K7/8/8/8 b - - 0 1
+game 17 W strong fifty      100 plies  8/2k4K/8/8/4N3/8/8/2B5 w - - 0 1
+game 18 B strong mate        75 plies  1K6/8/8/8/8/2k1n3/8/4b3 b - - 0 1
+game 19 W strong mate        81 plies  1N6/6K1/8/8/4B3/8/8/3k4 w - - 0 1
+game 20 B strong mate        61 plies  8/2k3n1/1b6/8/8/8/8/7K b - - 0 1
+game 21 W strong mate        55 plies  8/8/8/6K1/3N4/B7/8/6k1 w - - 0 1
+game 22 B strong mate        93 plies  8/8/8/6nk/8/4K3/1b6/8 b - - 0 1
+game 23 W strong mate        79 plies  2N5/8/8/8/3B4/5k2/8/4K3 w - - 0 1
+game 24 B strong mate        53 plies  8/b7/4K3/8/1n6/8/8/4k3 b - - 0 1
+24 games from random won K+B+N against K positions, go nodes 20000: mate 23, fifty-move rule 1, repetition 0, other 0; median 63 plies
+bare_king_test: PASS (23 of 24 converted)
+
+===== (6) searches of 6.0 and 6.0.1 compared (the packaged x86-64-v3 exes; every 7th ply of the first 150 games of the 6.0 matches, 2,939 positions; go depth 12, one thread, Hash 64) =====
+-- (6a) a new process for every search (tools: ab_fresh.py; the size of the smaller army = pieces and pawns besides the king of the side that has fewer):
+fresh process per search: 2939 positions, 2448 identical, 491 different (409 s)
+different positions: 147 with a bare king against mating material at the root; same move 371, other move 120, same score 155, other score 336
+different positions by the size of the smaller army (pieces and pawns besides the king): {0: 158, 1: 169, 2: 91, 3: 46, 4: 18, 5: 6, 6: 2, 7: 1}
+all sampled positions by the size of the smaller army: {0: 174, 1: 242, 2: 242, 3: 299, 4: 254, 5: 177, 6: 182, 7: 179, 8: 194, 9: 155, 10: 153, 11: 152, 12: 174, 13: 172, 14: 141, 15: 49}
+different positions by number of men: {3: 34, 4: 118, 5: 77, 6: 118, 7: 34, 8: 27, 9: 22, 10: 19, 11: 16, 12: 11, 13: 5, 14: 4, 16: 1, 18: 1, 19: 4}
+different positions with at least 6 pieces and pawns on each side (besides the kings): 3
+  8/p4R2/kpR5/4q3/P1p4r/3r2P1/5P1K/2Q5 w - - 0 40 | A ('h2g1', ('mate', '-6'), '72638') | B ('h2g2', ('mate', '-8'), '73808')
+  1r2k3/p4p1p/2p2np1/3p4/7P/1NP1qP2/PP4K1/6R1 b - - 0 19 | A ('e3e2', ('cp', '764'), '208717') | B ('e3e2', ('cp', '764'), '210743')
+  k7/1p4p1/p2Q1b2/6pP/b5P1/P7/1PN1pq2/K7 w - - 0 37 | A ('d6f8', ('mate', '-8'), '294420') | B ('c2e1', ('cp', '-1147'), '263787')
+
+-- (6b) a first comparison in which each program ran on from one search to the next inside a game (a new game = ucinewgame; tool: ab_identity.py): 2,324 positions identical, 615 different, that is 124 more than in (6a). Ten of the differing positions have 8 or more pieces and pawns on each side, with node counts that differ by a few nodes only (for example 57,817 and 57,818); searched in a new process every one of them is identical in 6.0 and 6.0.1. Cause: a state that the engine keeps from the earlier searches (the next experiment); it is the same in 6.0 and in 6.0.1.
+
+-- (6c) the same position searched again in the same process (tool: leak_test2.py; the outputs of every experiment):
+position: r1bqkb1r/pp1n1pp1/2n1p3/1N1pP3/3p1B2/5Np1/PPP2PPP/1R2KB1R w Kkq - 0 2
+== the packaged 6.0 (go depth 12, Threads 1, Hash 64; each line a new process; E1: the same position searched 5 times in one process with ucinewgame before each search; E1b: without ucinewgame; E2: after k trivial searches of another position; E3: the hash resized in between; E4: Threads 2 and back to 1 in between)
+E1 same position 5 times, ucinewgame before each: [2262444, 2262256, 2262256, 2262256, 2262256]
+E1b same position 3 times, NO ucinewgame (TT warm): [2262444, 1145506, 504408]
+E2 after 1 trivial searches: 2262444
+E2 after 2 trivial searches: 2262444
+E2 after 3 trivial searches: 2262444
+E2 after 4 trivial searches: 2262444
+E3 hash resized in between: 2262444 2262256
+E4 threads 2 then 1 in between: 2262444 2262256
+== the same, with the packaged 6.0.1
+E1 same position 5 times, ucinewgame before each: [2262444, 2262256, 2262256, 2262256, 2262256]
+E1b same position 3 times, NO ucinewgame (TT warm): [2262444, 1145506, 504408]
+E2 after 1 trivial searches: 2262444
+E2 after 2 trivial searches: 2262444
+E2 after 3 trivial searches: 2262444
+E2 after 4 trivial searches: 2262444
+E3 hash resized in between: 2262444 2262256
+E4 threads 2 then 1 in between: 2262444 2262256
+== a build of the 6.0.1 source that also invalidates the king-refresh caches of the network at ucinewgame (E1 only)
+E1 same position 5 times, ucinewgame before each: [2262444, 2262256, 2262256, 2262256, 2262256]
+== a build of the 6.0.1 source that also clears the per-root-move node table at ucinewgame (E1 only)
+E1 same position 5 times, ucinewgame before each: [2262444, 2262256, 2262256, 2262256, 2262256]
+The second search of a position after ucinewgame needs 188 nodes fewer than the first in a new process (2,262,444 and then 2,262,256 nodes) and the following ones are the same as the second; the hash table, the history tables, the king-refresh caches of the network and the per-root-move node table are not the cause (the last two were tried with extra builds of the 6.0.1 source); the cause is not known.
+
+===== (7) the match 6.0.1 against 6.0 (the packaged x86-64-v3 exes, 20,000 nodes per move, Hash 64, one thread, 2,000 openings with both colours = 4,000 games, no adjudication; tool: match601.py) =====
+12-16 21:34  g601n20k: A=kestrel_release_6_0_1/Kestrel-6.0.1-windows-x86-64-v3.exe vs B=kestrel_release_6_0/Kestrel-6.0-windows-x86-64-v3.exe, nodes=20000, no adjudication, 2000 rounds x2 (26 min): Elo of A 0.78 +/- 1.55, games 4000, W 1121 L 1112 D 1767 | terminations {'normal': 4000}
+
+The endings with a bare king in these games (tool: basic_mates_audit.py; 'other' = an ending that began with the bare king and ended neither in mate nor by the fifty-move rule nor by repetition):
+DRAW g601n20k.pgn KBN Kestrel 6.0 round 44: strong side white reached it at ply 141, game ended after 241 plies (fifty-move) | final 8/8/N7/2B5/5K2/8/7k/8 b - - 100 121
+DRAW g601n20k.pgn KBN Kestrel 6.0 round 54: strong side white reached it at ply 191, game ended after 291 plies (fifty-move) | final 7N/8/2k5/4K3/8/8/1B6/8 b - - 100 146
+DRAW g601n20k.pgn KBN Kestrel 6.0 round 150: strong side white reached it at ply 136, game ended after 236 plies (fifty-move) | final 8/8/8/8/8/5KN1/7k/B7 b - - 100 119
+DRAW g601n20k.pgn KBN Kestrel 6.0.1 round 337: strong side black reached it at ply 123, game ended after 223 plies (fifty-move) | final 1K6/3k4/2b5/8/8/3n4/8/8 w - - 100 113
+DRAW g601n20k.pgn KBN Kestrel 6.0 round 512: strong side black reached it at ply 125, game ended after 212 plies (repetition) | final 8/n7/6K1/4k3/8/5b2/8/8 b - - 87 107
+DRAW g601n20k.pgn KBN Kestrel 6.0.1 round 512: strong side black reached it at ply 119, game ended after 219 plies (fifty-move) | final 2b5/8/8/8/8/1n1k1K2/8/8 w - - 100 111
+games read: 4000
+ending   engine          games      mate  fifty-move  repetition     other    loss | plies from first such position to the end (median)
+KBN      Kestrel 6.0        31         7          16           8         0       0 | 100
+KBN      Kestrel 6.0.1      29        26           3           0         0       0 | 70
+KQR      Kestrel 6.0        37        37           0           0         0       0 | 6
+KQR      Kestrel 6.0.1      20        20           0           0         0       0 | 6.0
+KRB      Kestrel 6.0        19        19           0           0         0       0 | 18
+KRB      Kestrel 6.0.1      26        26           0           0         0       0 | 17.0
+KQQ      Kestrel 6.0        21        21           0           0         0       0 | 2
+KQQ      Kestrel 6.0.1       9         9           0           0         0       0 | 4
+KRN      Kestrel 6.0        13        13           0           0         0       0 | 18
+KRN      Kestrel 6.0.1      15        14           0           0         1       0 | 22
+KQN      Kestrel 6.0        14        14           0           0         0       0 | 13.0
+KQN      Kestrel 6.0.1      12        11           0           0         1       0 | 9.0
+KQB      Kestrel 6.0        13        13           0           0         0       0 | 10
+KQB      Kestrel 6.0.1       9         9           0           0         0       0 | 10
+KQBN     Kestrel 6.0         6         6           0           0         0       0 | 3.0
+KQBN     Kestrel 6.0.1       9         9           0           0         0       0 | 6
+KQQN     Kestrel 6.0         7         7           0           0         0       0 | 4
+KQQN     Kestrel 6.0.1       5         5           0           0         0       0 | 4
+KRR      Kestrel 6.0         3         3           0           0         0       0 | 10
+KRR      Kestrel 6.0.1       9         9           0           0         0       0 | 10
+KQRB     Kestrel 6.0         7         7           0           0         0       0 | 2
+KQRB     Kestrel 6.0.1       4         4           0           0         0       0 | 6.0
+KQRN     Kestrel 6.0         6         6           0           0         0       0 | 3.0
+
+The two games of 6.0.1 in the 'other' column (rook and knight, queen and knight): in both the position was a drawn ending (rook and knight against a rook; queen and knight against a queen, 0.00 shown by the engine) and the strong side took the last piece of the lone king's side or exchanged it, which left knight against king (draw by insufficient material); no mate was lost. (Round 1532: ...Nxd6 Kxa7 with the knight and a rook against a rook; round 1691: ...Qxc3+ Kxc3.)

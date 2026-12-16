@@ -1,0 +1,25 @@
+Kestrel 6.0.1, the packaged Windows x86-64-v3 exe, tests\ of the repository (dev\b31mt\repo_tests.py; Threads 1 unless a script sets more; every script's full output was kept)
+
+PASS audit_sem              (   5 s) PASS  castling position: legal bestmove  | bestmove a1a8 | 31 checks, 0 failed
+PASS audit_probe            (  32 s) PASS  (info) upper-case commands are ignored like in Stockfish | 83 cases, 0 failed
+PASS edge_test              ( 157 s) cases 303 | problems 0 | 157s
+PASS race_test_x60          (  14 s) runs 60 hung (no bestmove within 5 s): 0 | slowest start 0.2 s
+PASS infinite_test          (   3 s) bestmove printed BEFORE stop: False | after stop: ['bestmove d1d8']
+PASS options_test           (   1 s) options_test: 20 options, 5 positions, 0 differences
+PASS test_uci_features      (   7 s) PASS Threads 4: search completes with a legal move   nps 5722917 | 13 checks, 0 failed
+PASS clock_limit_test       (   4 s) PASS clock alone: unchanged (about 3000/28 ms)   0.05s, depth 12 | clock_limit_test: 9 checks, 0 failed
+PASS longlist_test          (   0 s) kestrel_builds_work_601\windows_x86-64-v3\kestrel.exe | alive: True | exit: None | bestmove: ['bestmove e2e4']
+PASS chess960_test          (  11 s) PASS standard chess (UCI_Chess960 off): legal moves equal python-chess in 2400 positions; castling e1g1 e1c1 e8g8 e8c8 all seen (41 castling moves)   ['e1c1', 'e1g1', 'e8c8', 'e8g8'] | chess960_test: 5 checks, 0 failed
+PASS interop_test           (   6 s) PASS new-game handling (ucinewgame between games) | interop_test: 18 checks, 0 failed
+PASS uci_fuzz               (  45 s) sequences 300 | failures 0
+PASS stress_stop_t16        (   8 s) iterations 2000 | go commands 776 | bestmoves 776 | OK
+PASS stress_stop_t64        (   7 s) iterations 2000 | go commands 755 | bestmoves 755 | OK
+PASS stress_stop_t128       (   8 s) iterations 2000 | go commands 794 | bestmoves 794 | OK
+PASS breakers_t1            (  56 s) eval     214 checks, 0 problems,   23 s | breakers: PASS  (807 checks, 55 s)
+PASS breakers_t8            (  55 s) eval     214 checks, 0 problems,   23 s | breakers: PASS  (807 checks, 55 s)
+PASS breakers_t64           (  57 s) eval     214 checks, 0 problems,   23 s | breakers: PASS  (807 checks, 57 s)
+PASS breakers_t16_syzygy    (  59 s) tb       400 checks, 0 problems,    8 s | breakers: PASS  (1207 checks, 59 s)
+PASS tb_test_t16            (  19 s) 4. conversion: 15 of 15 won endgames converted to a mate | tb_test: PASS
+PASS robust_test            (  17 s) PASS damaged net (middle head weight = -inf): refused, the engine goes on | robust_test: PASS
+PASS bare_king_test         (   7 s) 24 games from random won K+B+N against K positions, go nodes 20000: mate 23, fifty-move rule 1, repetition 0, other 0; median 63 plies | bare_king_test: PASS (23 of 24 converted)
+repo_tests 601pkg: done (22 tests)
