@@ -4,11 +4,11 @@ import { BoardView, pieceGlyph } from './board.js';
 import { Engine, parseInfo } from './engine.js';
 import { LEVELS, chooseMove } from './levels.js';
 
-const VERSION = '6.0';
+const VERSION = '6.0.1';
 const CONFIG = {
   wasmUrl: 'kestrel.wasm',
   wasmNoSimdUrl: 'kestrel-nosimd.wasm',
-  netUrl: 'kestrel_net_6_0.pk.gz',   // the network of 6.0 as made by scripts/pack_net.py
+  netUrl: 'kestrel_net_6_0.pk.gz',   // the network of 6.0 and 6.0.1 (the same file) as made by scripts/pack_net.py
   netSize: 38576736,                 // bytes of the network file once unpacked
   netSha256: 'd430d2ec6923a03cfd51acfdbf2bd2c5b49aa1765b5490078e2c2f1743f87ec7',
   shuffleStart: 64, shuffleCount: 0,      // layout of the packed file (see pack_net.py)

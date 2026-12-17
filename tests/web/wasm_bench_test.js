@@ -1,4 +1,4 @@
-// The WebAssembly engine against the native one: the 8-position bench to depth 12 must search exactly 443,676 nodes (as every native build of 6.0), and a fixed UCI search
+// The WebAssembly engine against the native one: the 8-position bench to depth 12 must search exactly 333,591 nodes (as every native build of 6.0.1), and a fixed UCI search
 // must give the same node count as the native program (59,636 nodes to depth 12 from the start position).  Both files are tested: kestrel.wasm (SIMD) and kestrel-nosimd.wasm.
 //   deno run --allow-read tests/web/wasm_bench_test.js <kestrel_net.bin> [folder with the .wasm files = docs/play]
 import { instantiate } from '../../docs/play/kestrel-wasi.js';
@@ -20,8 +20,8 @@ for (const name of ['kestrel.wasm', 'kestrel-nosimd.wasm']) {
   const t = performance.now();
   const nodes = Number(e.kestrel_bench(12));
   const ms = performance.now() - t;
-  const ok1 = nodes === 443676;
-  console.log('%s: bench 12 = %d nodes %s (%d ms, %d knps)', name, nodes, ok1 ? 'ok' : 'WRONG, expected 443676', Math.round(ms), Math.round(nodes / ms));
+  const ok1 = nodes === 333591;
+  console.log('%s: bench 12 = %d nodes %s (%d ms, %d knps)', name, nodes, ok1 ? 'ok' : 'WRONG, expected 333591', Math.round(ms), Math.round(nodes / ms));
   const run = (cmd) => {
     const p = e.kestrel_cmd_buffer(), enc = new TextEncoder().encode(cmd + '\0');
     new Uint8Array(inst.memory.buffer, p, enc.length).set(enc);
